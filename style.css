@@ -1,0 +1,180 @@
+/* General page styling with CSS variables */
+:root {
+    --bg-color: #f4f4f9;
+    --text-color: #333;
+    --card-bg-color: #fff;
+    --card-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    --hover-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    --filter-btn-bg: #fff;
+    --filter-btn-border: #ddd;
+    --filter-btn-hover: #e9ecef;
+    --filter-btn-active-bg: #007bff;
+    --filter-btn-active-color: white;
+}
+
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #f4f4f9;
+    --card-bg-color: #333;
+    --card-shadow: 0 4px 8px rgba(255,255,255,0.1);
+    --hover-shadow: 0 8px 16px rgba(255,255,255,0.2);
+    --filter-btn-bg: #444;
+    --filter-btn-border: #555;
+    --filter-btn-hover: #555;
+    --filter-btn-active-bg: #6c757d;
+    --filter-btn-active-color: white;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease;
+}
+
+.gallery-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+}
+
+.gallery-heading {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Updated theme toggle button styling */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 999;
+    background: var(--card-bg-color);
+    border: 1px solid var(--filter-btn-border);
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: var(--card-shadow);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: var(--hover-shadow);
+}
+
+/* Filter buttons */
+.filter-buttons {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    background-color: var(--filter-btn-bg);
+    border: 1px solid var(--filter-btn-border);
+    padding: 10px 20px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 20px;
+    transition: background-color 0.3s, color 0.3s;
+    color: var(--text-color);
+}
+
+.filter-btn.active {
+    background-color: var(--filter-btn-active-bg);
+    color: var(--filter-btn-active-color);
+    border-color: var(--filter-btn-active-bg);
+}
+
+.filter-btn:hover {
+    background-color: var(--filter-btn-hover);
+}
+
+/* Gallery Grid */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Hover effect for images */
+.gallery-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: var(--hover-shadow);
+}
+
+/* Lightbox Modal */
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+}
+
+/* Navigation and close buttons */
+.prev-btn, .next-btn, .close-btn {
+    color: white;
+    font-size: 40px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.3s;
+}
+
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 16px;
+}
+
+.prev-btn { left: 10px; }
+.next-btn { right: 10px; }
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+}
+
+.prev-btn:hover, .next-btn:hover, .close-btn:hover {
+    color: #ababab;
+}
